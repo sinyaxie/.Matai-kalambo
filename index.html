@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-Ndoto na dira ya Matai ya baadaye ni kuwa mji wa kisasa wa kibiashara na .  inayowawezesha vijana wa Matai kuunganishwa na fursa za ulimwengu.=1.0">
+
+<title>Matai City Vibes 🌿</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+:root{
+  --green:#075e3d;
+  --green2:#18a957;
+  --dark:#04120a;
+  --light:#f4f8f5;
+  --white:#ffffff;
+  --text:#172019;
+  --muted:#68756d;
+  --border:#e1e9e4;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  transition:.3s;
+}
+
+body.dark{
+  --light:#07110c;
+  --white:#0e1b14;
+  --text:#f1f8f3;
+  --muted:#aab8ae;
+  --border:#1c3427;
+}
+
+img{
+  display:block;
+  width:100%;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:9999;
+
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(15px);
+}
+
+.navbar{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 6%;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:white;
+  text-decoration:none;
+  font-size:22px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#4ade80;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.nav-links a:hover{
+  color:#4ade80;
+}
+
+.menu{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
+}
+
+
+/* =========================
+   HERO / BIG BACKGROUND
+========================= */
+
+.hero{
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+
+  color:white;
+
+  padding:120px 7% 70px;
+
+  overflow:hidden;
+
+  /*
+  =====================================================
+  📸 WEKA PICHA KUBWA YA MANDHARI YA MATAI HAPA
+  Badilisha jina hili:
+  weka-picha-ya-mandhari-kuu.jpg
+  =====================================================
+  */
+
+  background-image:
+
+    linear-gradient(
+      rgba(0,0,0,.55),
+      rgba(0,45,20,.65)
+    ),
+
+    url("weka-picha-ya-mandhari-kuu.jpg");
+
+  background-size:cover;
+
+  background-position:center;
+
+  background-attachment:fixed;
+
+  animation:heroMove 18s ease-in-out infinite alternate;
+}
+
+
+/* Background movement */
+
+@keyframes heroMove{
+
+  0%{
+    background-position:center center;
+    background-size:100%;
+  }
+
+  100%{
+    background-position:center 45%;
+    background-size:108%;
+  }
+
+}
+
+
+.hero-content{
+  max-width:850px;
+}
+
+.badge{
+  display:inline-block;
+
+  padding:8px 16px;
+
+  border:1px solid #ffffff55;
+
+  background:#ffffff15;
+
+  border-radius:30px;
+
+  margin-bottom:20px;
+
+  backdrop-filter:blur(5px);
+}
+
+.hero h1{
+
+  font-size:clamp(
+    55px,
+    10vw,
+    120px
+  );
+
+  line-height:.9;
+
+  letter-spacing:-5px;
+}
+
+.hero h1 span{
+  color:#55e889;
+}
+
+.hero p{
+
+  font-size:20px;
+
+  max-width:700px;
+
+  margin:25px auto;
+}
+
+.btn{
+
+  display:inline-block;
+
+  background:var(--green2);
+
+  color:white;
+
+  padding:13px 23px;
+
+  border-radius:30px;
+
+  text-decoration:none;
+
+  font-weight:bold;
+
+  margin:5px;
+
+  transition:.3s;
+}
+
+.btn:hover{
+
+  transform:translateY(-4px);
+
+  background:#0d9146;
+
+}
+
+.btn-outline{
+
+  background:#ffffff15;
+
+  border:1px solid #ffffff66;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+
+  max-width:1250px;
+
+  margin:auto;
+
+  padding:90px 6%;
+}
+
+.title{
+
+  text-align:center;
+
+  margin-bottom:45px;
+}
+
+.title h2{
+
+  font-size:40px;
+
+  line-height:1.1;
+}
+
+.title p{
+
+  color:var(--muted);
+
+  margin-top:8px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+
+  display:grid;
+
+  grid-template-columns:
+  1fr 1fr;
+
+  gap:40px;
+
+  align-items:center;
+}
+
+.about-img{
+
+  height:410px;
+
+  border-radius:25px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 20px 50px #00000018;
+}
+
+.about-img img{
+
+  width:100%;
+
+  height:100%;
+
+  object-fit:cover;
+}
+
+.about-text h2{
+
+  font-size:35px;
+
+  margin-bottom:15px;
+}
+
+.about-text p{
+
+  color:var(--muted);
+
+  line-height:1.8;
+
+  margin-bottom:12px;
+}
+
+.stats{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(3,1fr);
+
+  gap:12px;
+
+  margin-top:25px;
+}
+
+.stat{
+
+  background:var(--white);
+
+  border:1px solid var(--border);
+
+  border-radius:18px;
+
+  padding:20px;
+
+  text-align:center;
+}
+
+.stat b{
+
+  display:block;
+
+  color:var(--green2);
+
+  font-size:20px;
+}
+
+
+/* =========================
+   PLACES
+========================= */
+
+.cards{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(3,1fr);
+
+  gap:22px;
+}
+
+.card{
+
+  background:var(--white);
+
+  border:1px solid var(--border);
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 10px 30px #0000000c;
+
+  transition:.3s;
+}
+
+.card:hover{
+
+  transform:
+  translateY(-8px);
+}
+
+.card img{
+
+  width:100%;
+
+  height:220px;
+
+  object-fit:cover;
+}
+
+.card-body{
+
+  padding:20px;
+}
+
+.card-body h3{
+
+  margin-bottom:8px;
+}
+
+.card-body p{
+
+  color:var(--muted);
+
+  line-height:1.6;
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+.map-buttons{
+
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:15px;
+}
+
+.map-buttons button{
+
+  background:var(--white);
+
+  color:var(--text);
+
+  border:1px solid var(--border);
+
+  padding:10px 17px;
+
+  border-radius:25px;
+}
+
+#map{
+
+  height:520px;
+
+  border-radius:25px;
+
+  overflow:hidden;
+
+  border:1px solid var(--border);
+
+  box-shadow:
+  0 15px 40px #00000012;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(3,1fr);
+
+  gap:15px;
+}
+
+.gallery img{
+
+  width:100%;
+
+  height:260px;
+
+  object-fit:cover;
+
+  border-radius:17px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.gallery img:hover{
+
+  transform:scale(1.03);
+}
+
+
+/* =========================
+   HISTORY
+========================= */
+
+.timeline{
+
+  max-width:800px;
+
+  margin:auto;
+
+  border-left:
+  3px solid var(--green2);
+
+  padding-left:25px;
+}
+
+.timeline-item{
+
+  position:relative;
+
+  margin-bottom:30px;
+}
+
+.timeline-item::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:-34px;
+
+  top:6px;
+
+  width:13px;
+
+  height:13px;
+
+  border-radius:50%;
+
+  background:var(--green2);
+}
+
+.timeline-item p{
+
+  color:var(--muted);
+
+  line-height:1.7;
+}
+
+
+/* =========================
+   SUNSET / VIBE
+========================= */
+
+.vibe{
+
+  max-width:none;
+
+  min-height:480px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  text-align:center;
+
+  color:white;
+
+  background-image:
+
+    linear-gradient(
+      rgba(0,0,0,.55),
+      rgba(0,0,0,.70)
+    ),
+
+    /*
+    📸 WEKA PICHA YA SUNSET HAPA
+    */
+
+    url("weka-picha-ya-sunset.jpg");
+
+  background-size:cover;
+
+  background-position:center;
+
+  background-attachment:fixed;
+}
+
+.vibe h2{
+
+  font-size:
+  clamp(50px,8vw,80px);
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box{
+
+  max-width:700px;
+
+  margin:auto;
+
+  padding:40px;
+
+  background:var(--white);
+
+  border:1px solid var(--border);
+
+  border-radius:25px;
+
+  text-align:center;
+}
+
+.contact-box p{
+
+  color:var(--muted);
+
+  line-height:1.7;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+  background:#031009;
+
+  color:#9fb1a6;
+
+  text-align:center;
+
+  padding:35px 6%;
+}
+
+footer strong{
+
+  color:white;
+
+  font-size:20px;
+}
+
+footer span{
+
+  color:#4ade80;
+}
+
+
+/* =========================
+   IMAGE MODAL
+========================= */
+
+.modal{
+
+  position:fixed;
+
+  inset:0;
+
+  background:#000d;
+
+  z-index:10000;
+
+  display:none;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+}
+
+.modal.active{
+
+  display:flex;
+}
+
+.modal img{
+
+  max-width:95%;
+
+  max-height:90vh;
+
+  border-radius:15px;
+}
+
+.close{
+
+  position:absolute;
+
+  right:25px;
+
+  top:10px;
+
+  background:none;
+
+  border:0;
+
+  color:white;
+
+  font-size:45px;
+}
+
+
+/* =========================
+   TOP BUTTON
+========================= */
+
+.top{
+
+  position:fixed;
+
+  right:20px;
+
+  bottom:20px;
+
+  width:45px;
+
+  height:45px;
+
+  border:0;
+
+  border-radius:50%;
+
+  background:var(--green2);
+
+  color:white;
+
+  display:none;
+
+  z-index:5000;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:850px){
+
+  .nav-links{
+
+    display:none;
+
+    position:absolute;
+
+    top:60px;
+
+    left:0;
+
+    width:100%;
+
+    background:#04120a;
+
+    padding:25px;
+
+    flex-direction:column;
+
+    text-align:center;
+  }
+
+  .nav-links.active{
+
+    display:flex;
+  }
+
+  .menu{
+
+    display:block;
+  }
+
+  .about{
+
+    grid-template-columns:1fr;
+  }
+
+  .cards{
+
+    grid-template-columns:1fr;
+  }
+
+  .gallery{
+
+    grid-template-columns:
+    1fr 1fr;
+  }
+
+  .hero{
+
+    background-attachment:
+    scroll;
+  }
+
+}
+
+@media(max-width:500px){
+
+  section{
+
+    padding:65px 5%;
+  }
+
+  .gallery{
+
+    grid-template-columns:1fr;
+  }
+
+  .stats{
+
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+
+    font-size:58px;
+  }
+
+  .hero p{
+
+    font-size:17px;
+  }
+
+  #map{
+
+    height:420px;
+  }
+
+  .vibe{
+
+    background-attachment:
+    scroll;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+<div class="navbar">
+
+<a href="#home" class="logo">
+
+MATAI <span>VIBES</span>
+
+</a>
+
+
+<button
+class="menu"
+onclick="toggleMenu()">
+
+☰
+
+</button>
+
+
+<ul
+class="nav-links"
+id="navLinks">
+
+<li>
+<a href="#home">Home</a>
+</li>
+
+<li>
+<a href="#about">About</a>
+</li>
+
+<li>
+<a href="#places">Places</a>
+</li>
+
+<li>
+<a href="#map-section">Map</a>
+</li>
+
+<li>
+<a href="#gallery">Gallery</a>
+</li>
+
+<li>
+<a href="#history">History</a>
+</li>
+
+<li>
+<a href="#contact">Contact</a>
+</li>
+
+<li>
+
+<button
+onclick="darkMode()"
+style="
+border:0;
+background:#ffffff22;
+color:white;
+padding:8px 12px;
+border-radius:20px;
+">
+
+🌙
+
+</button>
+
+</li>
+
+</ul>
+
+</div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header
+class="hero"
+id="home">
+
+<div class="hero-content">
+
+<div class="badge">
+
+📍 Matai • Kalambo • Rukwa • Tanzania
+
+</div>
+
+
+<h1>
+
+MATAI
+
+<span>
+CITY VIBES
+</span>
+
+</h1>
+
+
+<p>
+
+Karibu nyumbani —
+discover the beauty, people,
+nature and everyday vibes of Matai.
+
+</p>
+
+
+<a
+href="#places"
+class="btn">
+
+Explore Matai ↓
+
+</a>
+
+
+<a
+href="#map-section"
+class="btn btn-outline">
+
+Open Map 🗺️
+
+</a>
+
+</div>
+
+</header>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+<div class="title">
+
+<h2>
+Karibu Matai 🌿
+</h2>
+
+<p>
+Nyumbani kuna uzuri wake.
+</p>
+
+</div>
+
+
+<div class="about">
+
+
+<div class="about-img">
+
+<!--
+📸 WEKA PICHA YA MATAI HAPA
+-->
+
+<img
+src="matai.jpg"
+alt="Matai">
+
+</div>
+
+
+<div class="about-text">
+
+<h2>
+Matai, Kalambo, Rukwa
+</h2>
+
+
+<p>
+
+Matai ni mji unaopatikana
+katika Wilaya ya Kalambo,
+Mkoa wa Rukwa, Tanzania.
+
+</p>
+
+
+<p>
+
+Website hii imeundwa kuonyesha
+mandhari, watu, maeneo,
+maisha na vibes za nyumbani.
+
+</p>
+
+
+<p>
+
+<strong>
+Matai — Our Home.
+Our People. Our Vibe.
+</strong>
+
+</p>
+
+
+<div class="stats">
+
+<div class="stat">
+
+<b>📍 Matai</b>
+
+Location
+
+</div>
+
+
+<div class="stat">
+
+<b>🌿 Nature</b>
+
+Mandhari
+
+</div>
+
+
+<div class="stat">
+
+<b>❤️ Home</b>
+
+Our Vibe
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PLACES
+========================= -->
+
+<section id="places">
+
+<div class="title">
+
+<h2>
+Explore Matai 🌍
+</h2>
+
+<p>
+Maeneo tunayojivunia.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+
+<!-- MTO -->
+
+<div class="card">
+
+<!--
+📸 WEKA PICHA YA MTO HAPA
+-->
+
+<img
+src="mto.jpg"
+alt="Mto wa Matai">
+
+<div class="card-body">
+
+<h3>
+🌊 Mto
+</h3>
+
+<p>
+
+Huu ni mto Chimilangwe unaounganisha mitaa miwili maarufu pale Matai yaani Santamaria na mtaa wa Kateka.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- MILIMA -->
+
+<div class="card">
+
+<!--
+📸 WEKA PICHA YA MILIMA HAPA
+-->
+
+<img
+src="milima.jpg"
+alt="Milima ya Matai">
+
+<div class="card-body">
+
+<h3>
+⛰️ Milima
+</h3>
+
+<p>
+
+Hii ni.milima inayoonekana kaskazin kusini na mashariki na magharibi inayouzunguka mji wa matai iliyoko karibu sana ni ya viji vya kisungamile mashariki mwa matai na singiwe kaskazin mwa matai.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- KIJIJI -->
+
+<div class="card">
+
+<!--
+📸 WEKA PICHA YA KIJIJI HAPA
+-->
+
+<img
+src="kijiji.jpg"
+alt="Kijiji">
+
+<div class="card-body">
+
+<h3>
+🏡 Kijiji
+</h3>
+
+<p>
+
+Hapo ni santamaria maria katikati ya mji na mitaa ya soko wanapokusanyia watu wengi sana kwa Biashara zaidi.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- SOKO -->
+
+<div class="card">
+
+<!--
+📸 WEKA PICHA YA SOKO HAPA
+-->
+
+<img
+src="soko.jpg"
+alt="Soko">
+
+<div class="card-body">
+
+<h3>
+🛍️ Soko & Biashara
+</h3>
+
+<p>
+
+Hapa ni sokoni ambapo shughuli zote za kibiashara hufanykkia hapo.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- SHULE -->
+
+<div class="card">
+
+<!--
+📸 WEKA PICHA YA SHULE HAPA
+-->
+
+<img
+src="shule.jpg"
+alt="Shule">
+
+<div class="card-body">
+
+<h3>
+🎓 Elimu
+</h3>
+
+<p>
+
+Hiyo ni shule ya secondary ya matai inayokusanya vijana wa kidato cha kwanza hadi cha sita. kwa kidato cha tano hadi cha sita ni combination ya HGK,HKL,HGE na HGL
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- IBADA -->
+
+<div class="card">
+
+<!--
+📸 WEKA PICHA YA IBADA HAPA
+-->
+
+<img
+src="kanisa.jpg"
+alt="Eneo la ibada">
+
+<div class="card-body">
+
+<h3>
+⛪ Maeneo ya Ibada
+</h3>
+
+<p>
+
+Hili ni kanisa la Romami Catholic linalopayikana mtaa wa katska kijiji cha matai asilia ni parokka ya matai.
+
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     MAP
+========================= -->
+
+<section id="map-section">
+
+<div class="title">
+
+<h2>
+🗺️ Ramani ya Matai
+</h2>
+
+<p>
+Matai • Kalambo • Rukwa • Tanzania
+</p>
+
+</div>
+
+
+<div class="map-buttons">
+
+<button onclick="centerMatai()">
+📍 Center Matai
+</button>
+
+
+<button onclick="myLocation()">
+📱 My Location
+</button>
+
+
+<button onclick="googleMaps()">
+🧭 Google Maps
+</button>
+
+</div>
+
+
+<div id="map"></div>
+
+</section>
+
+
+<!-- =========================
+     GALLERY
+========================= -->
+
+<section id="gallery">
+
+<div class="title">
+
+<h2>
+Matai Gallery 📸
+</h2>
+
+<p>
+Gusa picha kuiona kubwa.
+</p>
+
+</div>
+
+
+<div class="gallery">
+
+
+<!--
+📸 WEKA PICHA YA MANDHARI
+-->
+
+<img
+src="matai.jpg"
+alt="Matai"
+onclick="viewImage(this.src)">
+
+
+<!--
+📸 WEKA PICHA YA MTO
+-->
+
+<img
+src="mto.jpg"
+alt="Mto"
+onclick="viewImage(this.src)">
+
+
+<!--
+📸 WEKA PICHA YA MILIMA
+-->
+
+<img
+src="milima.jpg"
+alt="Milima"
+onclick="viewImage(this.src)">
+
+
+<!--
+📸 WEKA PICHA YA SUNSET
+-->
+
+<img
+src="jua.jpg"
+alt="Sunset"
+onclick="viewImage(this.src)">
+
+
+<!--
+📸 WEKA PICHA YA KIJIJI
+-->
+
+<img
+src="kijiji.jpg"
+alt="Kijiji"
+onclick="viewImage(this.src)">
+
+
+<!--
+📸 WEKA PICHA YA SHUGHULI
+-->
+
+<img
+src="kilimo.jpg"
+alt="Matai Life"
+onclick="viewImage(this.src)">
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+
+<section id="history">
+
+<div class="title">
+
+<h2>
+Historia ya Matai 📖
+</h2>
+
+<p>
+Historia kamili kuhusu matai.
+</p>
+
+</div>
+
+
+<div class="timeline">
+
+
+<div class="timeline-item">
+
+<h3>
+🌱 Asili ya Matai
+</h3>
+
+<p>
+
+Matai ni mji mdogo na makao makuu ya Wilaya ya Kalambo, Mkoa wa Rukwa. Jina hili linahusishwa na maeneo ya kiasili ya jamii za Wafipa walioishi eneo hili kabla ya kuanzishwa rasmi kwa wilaya hii mpya. Mji huu ulikuwa eneo muhimu la kiutawala na kibiashara linalounganisha Mkoa wa Rukwa na mpakani mwa nchi jirani ya Zambia kupitia mpaka wa Kasesha.
+
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<h3>
+🏘️ Jamii
+</h3>
+
+<p>
+
+Jamii ya Matai inajumuisha zaidi kabila la Wafipa pamoja na makabila mengine ya Mkoa wa Rukwa. Watu wa Matai ni wakarimu, wenye ushirikiano na wanaolinda mila na utamaduni wao wa amani. Shughuli kuu za kiuchumi na maisha ya kila siku hapa ni kilimo cha mazao kama vile mahindi, maharage, ngano na viazi lishe, pamoja me biashara ndogondogo na ufugaji.
+
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<h3>
+🚀 Maendeleo
+</h3>
+
+<p>
+
+Hivi sasa, Matai inashuhudia ukuaji mkubwa kama makao makuu ya Wilaya ya Kalambo. Kumekuwa na maboresho ya miundombinu ya barabara, ujenzi wa majengo ya serikali, vituo vya afya, shule, na upatikanaji wa huduma za umeme na maji. Pia, ukaribu wake na kivutio kikubwa cha utalii cha Maporomoko ya Kalambo (Kalambo Falls) umezidi kuongeza fursa za kiuchumi na kitalii katika eneo hili.
+
+</p>
+
+</div>
+
+
+<div class="timeline-item">
+
+<h3>
+🌍 Matai ya Kesho
+</h3>
+
+<p>
+
+Ndoto na dira ya Matai ya baadaye ni kuwa mji wa kisasa wa kibiashara na kitalii unaojitegemea kikamilifu. Tunatarajia kuona uwekezaji mkubwa katika viwanda vya kusindika mazao ya kilimo, huduma za kitalii za kimataifa kwa ajili ya wageni wanaotembelea Maporomoko ya Kalambo, pamoja na miundombinu ya kidijitali inayowawezesha vijana wa Matai kuunganishwa na fursa za ulimwengu.
+
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SUNSET
+========================= -->
+
+<section class="vibe">
+
+<div>
+
+<h2>
+Matai ❤️
+</h2>
+
+<p>
+Where nature meets everyday life.
+</p>
+
+
+<a
+href="#contact"
+class="btn">
+
+Share the Vibe
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+<div class="title">
+
+<h2>
+Share Matai Vibes 📲
+</h2>
+
+<p>
+Ifahamishe dunia kuhusu nyumbani.
+</p>
+
+</div>
+
+
+<div class="contact-box">
+
+<p>
+
+Share na wenzio wapate kuona mandhari ya matai.
+
+</p>
+
+
+<button
+class="btn"
+onclick="shareSite()">
+
+🔗 Share Website
+
+</button>
+
+
+<button
+class="btn"
+onclick="copyLocation()">
+
+📍 Copy Location
+
+</button>
+
+
+<p style="margin-top:20px">
+
+📍 Matai, Kalambo,
+Rukwa, Tanzania
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<strong>
+
+MATAI
+<span>
+CITY VIBES
+</span>
+
+</strong>
+
+
+<p>
+
+Made with ️Keovin Godfrey Sinyangwe from Matai. Tel +255 62895 4186
+• Kalambo • Rukwa
+
+
+</p>
+
+
+<p id="clock"></p>
+
+</footer>
+
+
+<!-- =========================
+     IMAGE VIEWER
+========================= -->
+
+<div
+class="modal"
+id="modal"
+onclick="closeImage()">
+
+<button
+class="close"
+onclick="closeImage()">
+
+×
+
+</button>
+
+
+<img
+id="modalImage"
+src=""
+alt="Matai photo">
+
+</div>
+
+
+<!-- TOP BUTTON -->
+
+<button
+class="top"
+id="topButton"
+onclick="topPage()">
+
+↑
+
+</button>
+
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<script>
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+function toggleMenu(){
+
+document
+.getElementById("navLinks")
+.classList.toggle("active");
+
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+function darkMode(){
+
+document
+.body
+.classList
+.toggle("dark");
+
+localStorage.setItem(
+"mataiDark",
+document.body.classList.contains("dark")
+);
+
+}
+
+if(
+localStorage.getItem("mataiDark")
+==="true"
+){
+
+document.body.classList.add("dark");
+
+}
+
+
+/* =========================
+   MATAI MAP
+========================= */
+
+/*
+   MATAI
+   KALAMBO
+   RUKWA
+*/
+
+const matai = [
+  -8.29633,
+  31.52143
+];
+
+
+const map =
+L.map("map")
+.setView(
+matai,
+13
+);
+
+
+L.tileLayer(
+"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+{
+
+maxZoom:19,
+
+attribution:
+"© OpenStreetMap contributors"
+
+}
+
+).addTo(map);
+
+
+const marker =
+L.marker(matai)
+.addTo(map);
+
+
+marker
+.bindPopup(
+`
+<b>📍 MATAI CITY</b><br>
+Matai, Kalambo, Rukwa<br>
+🇹🇿 Tanzania
+`
+)
+.openPopup();
+
+
+L.circle(
+matai,
+{
+
+radius:1500,
+
+color:"#18a957",
+
+fillColor:"#18a957",
+
+fillOpacity:.08
+
+}
+).addTo(map);
+
+
+/* CENTER MATAI */
+
+function centerMatai(){
+
+map.setView(
+matai,
+14
+);
+
+marker.openPopup();
+
+}
+
+
+/* MY LOCATION */
+
+function myLocation(){
+
+if(
+!navigator.geolocation
+){
+
+alert(
+"Browser yako haiungi mkono Location."
+);
+
+return;
+
+}
+
+
+navigator
+.geolocation
+.getCurrentPosition(
+
+function(position){
+
+const location=[
+
+position.coords.latitude,
+
+position.coords.longitude
+
+];
+
+
+L.marker(location)
+
+.addTo(map)
+
+.bindPopup(
+"📱 Upo hapa"
+)
+
+.openPopup();
+
+
+map.setView(
+location,
+15
+);
+
+},
+
+function(){
+
+alert(
+"Ruhusu Location kwenye browser yako."
+);
+
+}
+
+);
+
+}
+
+
+/* GOOGLE MAPS */
+
+function googleMaps(){
+
+window.open(
+
+"https://www.google.com/maps/search/?api=1&query=-8.29633,31.52143",
+
+"_blank"
+
+);
+
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+function viewImage(src){
+
+document
+.getElementById("modalImage")
+.src=src;
+
+document
+.getElementById("modal")
+.classList
+.add("active");
+
+}
+
+
+function closeImage(){
+
+document
+.getElementById("modal")
+.classList
+.remove("active");
+
+}
+
+
+/* =========================
+   SHARE
+========================= */
+
+function shareSite(){
+
+if(
+navigator.share
+){
+
+navigator.share({
+
+title:
+"Matai City Vibes",
+
+text:
+"Explore Matai City Vibes 🌿",
+
+url:
+window.location.href
+
+});
+
+}
+
+else{
+
+navigator
+.clipboard
+.writeText(
+window.location.href
+);
+
+alert(
+"Link imekopiwa!"
+);
+
+}
+
+}
+
+
+/* =========================
+   COPY LOCATION
+========================= */
+
+function copyLocation(){
+
+navigator
+.clipboard
+.writeText(
+"Matai, Kalambo, Rukwa, Tanzania"
+);
+
+alert(
+"Matai location imekopiwa!"
+);
+
+}
+
+
+/* =========================
+   TOP BUTTON
+========================= */
+
+window.addEventListener(
+"scroll",
+
+function(){
+
+const btn =
+document.getElementById(
+"topButton"
+);
+
+if(
+window.scrollY>500
+){
+
+btn.style.display="block";
+
+}else{
+
+btn.style.display="none";
+
+}
+
+}
+
+);
+
+
+function topPage(){
+
+window.scrollTo({
+
+top:0
+
+});
+
+}
+
+
+/* =========================
+   LIVE CLOCK
+========================= */
+
+function updateClock(){
+
+const now =
+new Date();
+
+document
+.getElementById("clock")
+.innerHTML =
+now.toLocaleString(
+"sw-TZ"
+);
+
+}
+
+updateClock();
+
+setInterval(
+updateClock,
+1000
+);
+
+</script>
+
+</body>
+</html>
